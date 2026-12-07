@@ -31,7 +31,7 @@
 
 ## Start order
 
-1. `check_local_setup`
+1. `check_local_setup` (pass `probe=true` to test which tools work in this tenant)
 2. `describe_capabilities`
 
 ## Default tool surface

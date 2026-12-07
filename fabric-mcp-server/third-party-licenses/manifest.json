@@ -2,12 +2,12 @@
   "format_version": 1,
   "source": {
     "repository": "https://github.com/MylesMCook/fabric-mcp",
-    "tag": "v1.12.2",
-    "commit": "3fb2e7000925c75e85b5b30fb5a5ba5a69f0f76b",
-    "cargo_lock_git_blob": "bbafa717f10b000cc7e09b860309baaed81e3118"
+    "tag": "v1.12.3",
+    "commit": "8618080ffabdbfd19e3ab96f7cbd89b55b8d9262",
+    "cargo_lock_git_blob": "d93bb567215d0ebd0a8b012a1acf030cd33c40e0"
   },
-  "cargo_lock_sha256": "968b70be229ffe15c478173aa22bea196b4bdf907a216008cc0ed23bc9cf15c7",
-  "coverage": "Every registry package in the v1.12.2 Cargo.lock, including build, development, and platform-specific packages. The registry package set is identical to v1.10.0 through v1.12.1, whose archives were checksum-verified when these notices were collected.",
+  "cargo_lock_sha256": "940274519aa423d79904c79d6aa8be908fcf198349f9cedb5310acb2fd5096f5",
+  "coverage": "Every registry package in the v1.12.3 Cargo.lock, including build, development, and platform-specific packages. The registry package set is identical to v1.10.0 through v1.12.2, whose archives were checksum-verified when these notices were collected.",
   "packages": [
     {
       "name": "aho-corasick",

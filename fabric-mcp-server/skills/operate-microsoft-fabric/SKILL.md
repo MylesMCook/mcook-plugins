@@ -11,7 +11,8 @@ or copied server when the bundled server is unavailable.
 
 ## Start every operation
 
-1. Call `check_local_setup`.
+1. Call `check_local_setup`. When a tool might be blocked in this tenant, call it
+   with `probe=true` and the target IDs to learn which tools work and why not.
 2. Call `describe_capabilities`.
 3. Stop and report the exact missing prerequisite or permission when setup is
    not ready. Never request, print, or persist Azure tokens or credentials.
@@ -69,8 +70,8 @@ or copied server when the bundled server is unavailable.
 ## Guard mutations
 
 For notebooks, discover the Notebook item, then use
-`fabric_get_notebook_definition` for the complete definition, decoded ipynb and
-`definition_sha256`. Preview existing cell-source replacements with
+`fabric_get_notebook_definition` for the decoded ipynb and `definition_sha256`
+(pass `include_definition=true` only when the raw base64 parts are needed). Preview existing cell-source replacements with
 `fabric_update_notebook_cells`, the hash as `expected_definition_sha256`, and
 `cell_edits` containing zero-based `cell_index` and string `source`.
 Use `fabric_apply_notebook_patch` for 1–100 sequential `cell_operations`:

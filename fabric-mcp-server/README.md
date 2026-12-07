@@ -8,7 +8,7 @@ The installed Agent Plugin launches one bundled Windows executable over stdio.
 It restores no interpreter, package manager, virtual environment, or dependency
 set at startup. Azure CLI remains the explicit local authentication provider.
 
-Package 1.12.2 bundles the official v1.12.2 executable and includes its
+Package 1.12.3 bundles the official v1.12.3 executable and includes its
 [third-party license notices](THIRD-PARTY-NOTICES.md), covering Rust dependencies
 and the embedded Microsoft Fabric API documentation. Preserve those notices when
 redistributing the executable.
@@ -62,7 +62,10 @@ Start with these calls:
 
 `check_local_setup` verifies the Azure CLI account and the Fabric, Power
 Automate, Microsoft Graph, Power BI, and OneLake token scopes without returning
-credentials.
+credentials. With `probe=true` it also makes one read-only call per enabled
+area and reports which tools work in this tenant: Power Automate reads always,
+DAX queries when given `dax_workspace_id` and `dax_dataset_id`, and SQL
+endpoint queries when given `sql_workspace_id` and `sql_item_id`.
 
 ## Build and validate
 
@@ -272,7 +275,8 @@ mode and does not create a task, service, listener, or singleton.
 ### Notebook source and structure editing
 
 Use `fabric_get_notebook_definition` with workspace and notebook IDs to retrieve
-the complete definition, decoded ipynb and `definition_sha256`.
+the decoded ipynb and `definition_sha256`. The raw base64 definition parts come
+back only with `include_definition=true`.
 Pass that hash as `expected_definition_sha256` to `fabric_update_notebook_cells`
 with `cell_edits: [{"cell_index": 0, "source": "new source\n"}]`. It defaults to
 dry run; an authorized write needs `dry_run=false` and `confirm=true`. Only

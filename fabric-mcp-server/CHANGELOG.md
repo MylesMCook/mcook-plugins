@@ -1,5 +1,21 @@
 # Changelog
 
+## 1.12.3 - 2026-12-07
+
+- `check_local_setup` takes an opt-in `probe=true`. It makes one read-only call per
+  enabled area and reports in `data.probes` whether Power Automate reads, Power BI DAX
+  queries and Fabric SQL endpoint queries work in this tenant, as `works`, `blocked`,
+  `unknown` or `not_checked`, with the reason and the upstream error when one does not.
+  DAX needs `dax_workspace_id` and `dax_dataset_id`; SQL needs `sql_workspace_id` and
+  `sql_item_id`. Probes never retry, so throttling reports `unknown` instead of waiting.
+  Without `probe`, the check is unchanged.
+- OneLake ETags have one form: `fabric_list_onelake_files` and `fabric_read_onelake_file`
+  both return them quoted, and `expected_etag` accepts quoted or bare values. Resuming a
+  read with the ETag from a listing no longer fails with a false conflict.
+- `fabric_get_notebook_definition` returns the decoded notebook, `definition_sha256` and
+  the part paths, without the raw base64 parts that repeated the notebook. Pass
+  `include_definition=true` to get them. The hash is unchanged, so guarded edits work as before.
+
 ## 1.12.2 - 2026-12-07
 
 - DAX errors from `powerbi_execute_dax` now show Power BI's own reason, such as the line,
