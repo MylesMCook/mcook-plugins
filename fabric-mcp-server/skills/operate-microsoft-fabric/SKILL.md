@@ -69,6 +69,11 @@ or copied server when the bundled server is unavailable.
 
 ## Guard mutations
 
+- Every tool that changes live state previews by default. `dry_run=false` without `confirm=true` is refused.
+- Results show secret values (keys, signatures, passwords, tokens, secret headers) as `[redacted]`.
+- A write that still carries `[redacted]` is refused. `power_automate_update_flow` and `power_automate_apply_guarded_update` put back the live value for actions and triggers sent back unchanged; edit a changed action's secret in the portal.
+- `power_automate_apply_guarded_update` refuses an update that removes actions unless `allow_action_removal=true`; its dry run lists `added_actions`, `removed_actions`, `changed_actions` and `trigger_changed`.
+
 For notebooks, discover the Notebook item, then use
 `fabric_get_notebook_definition` for the decoded ipynb and `definition_sha256`
 (pass `include_definition=true` only when the raw base64 parts are needed). Preview existing cell-source replacements with

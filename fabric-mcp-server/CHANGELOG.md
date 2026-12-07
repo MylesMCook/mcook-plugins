@@ -1,5 +1,26 @@
 # Changelog
 
+## 1.12.4 - 2026-12-07
+
+- Breaking: every tool that changes live state now previews by default. `fabric_run_pipeline`,
+  `power_automate_turn_on_flow`, `power_automate_turn_off_flow`,
+  `power_automate_resubmit_flow_run`, `power_automate_update_flow`,
+  `power_automate_apply_guarded_update` and `power_automate_apply_guarded_patch` default to
+  `dry_run=true`, and `dry_run=false` without `confirm=true` is refused. Previews make no
+  change and read the target once to show what would happen.
+  `power_automate_create_flow` already previewed by default and now also needs `confirm=true`.
+- Results show secret values, such as URL signatures, keys, passwords, tokens and secret
+  headers, as `[redacted]`, including inside base64 definition parts and run payloads.
+- A write that still carries `[redacted]` is refused. `power_automate_update_flow` and
+  `power_automate_apply_guarded_update` put back the live value for actions and triggers
+  sent back unchanged, so a secret never follows an edited action to a new URL.
+- `power_automate_apply_guarded_update` refuses an update that removes actions unless
+  `allow_action_removal=true`. Its preview lists added, removed and changed actions and
+  whether the trigger changed.
+  `power_automate_apply_guarded_patch` removes an action only through a `remove` operation on
+  that action, and the `power_automate_update_flow` preview lists the same action changes.
+- Fabric lifecycle tools say whether they read, previewed or applied, instead of one shared summary.
+
 ## 1.12.3 - 2026-12-07
 
 - `check_local_setup` takes an opt-in `probe=true`. It makes one read-only call per

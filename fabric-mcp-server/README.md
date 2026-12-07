@@ -8,7 +8,7 @@ The installed Agent Plugin launches one bundled Windows executable over stdio.
 It restores no interpreter, package manager, virtual environment, or dependency
 set at startup. Azure CLI remains the explicit local authentication provider.
 
-Package 1.12.3 bundles the official v1.12.3 executable and includes its
+Package 1.12.4 bundles the official v1.12.4 executable and includes its
 [third-party license notices](THIRD-PARTY-NOTICES.md), covering Rust dependencies
 and the embedded Microsoft Fabric API documentation. Preserve those notices when
 redistributing the executable.
@@ -205,6 +205,10 @@ Microsoft 365 SharePoint URLs.
 ## Safety and configuration
 
 - `FABRIC_MCP_READ_ONLY=true` removes every mutating tool.
+- Every tool that changes live state previews by default. `dry_run=false` without `confirm=true` is refused.
+- Results show secret values (keys, signatures, passwords, tokens, secret headers) as `[redacted]`.
+- A write that still carries `[redacted]` is refused. `power_automate_update_flow` and `power_automate_apply_guarded_update` put back the live value for actions and triggers sent back unchanged; edit a changed action's secret in the portal.
+- `power_automate_apply_guarded_update` refuses an update that removes actions unless `allow_action_removal=true`; its dry run lists `added_actions`, `removed_actions`, `changed_actions` and `trigger_changed`.
 - `FABRIC_MCP_ENABLE_ALIASES=true` enables 16 short compatibility aliases.
 - `FABRIC_MCP_ENABLE_SQL=true` enables `fabric_query_sql_endpoint`, a read-only
   SELECT against a Lakehouse SQL endpoint or Warehouse. The plugin package turns
