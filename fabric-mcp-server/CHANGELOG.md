@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.12.1 - 2026-12-07
+
+- Fix `power_automate_list_flows`: it no longer sends `$top`, which the Flow API rejects
+  above 50, so default calls stop failing with HTTP 400. It lists owned and shared flows,
+  removes duplicates and matches `search` against flow names locally, then applies
+  `limit`. The API's own `search()` filter picks an ownership scope, not text.
+- `powerbi_execute_dax` accepts queries that start with `DEFINE`, and skips leading comments.
+- Error text now includes the sanitized upstream error code and message, so agents can see
+  why a call was rejected. Long upstream messages no longer risk a split-character panic.
+- Azure CLI tokens for different scopes are fetched in parallel (up to three at once), and
+  `check_local_setup` checks scopes concurrently.
+
 ## 1.12.0 - 2026-11-24
 
 - Add `fabric_query_sql_endpoint`: one read-only T-SQL `SELECT` against a Lakehouse SQL
