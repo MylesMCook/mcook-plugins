@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.12.2 - 2026-12-07
+
+- DAX errors from `powerbi_execute_dax` now show Power BI's own reason, such as the line,
+  column and syntax problem, read from `pbi.error.details` when the error has no top-level
+  message.
+
 ## 1.12.1 - 2026-12-07
 
 - Fix `power_automate_list_flows`: it no longer sends `$top`, which the Flow API rejects
