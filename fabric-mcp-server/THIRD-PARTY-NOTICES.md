@@ -1,6 +1,6 @@
 # Third-party notices
 
-The bundled Windows executable is Fabric MCP Server 1.12.4. Its own source uses
+The bundled Windows executable is Fabric MCP Server 1.12.5. Its own source uses
 the [ISC license](LICENSE); that license does not replace the terms of linked
 third-party components.
 
@@ -10,9 +10,9 @@ conservative: it includes build, development, and other-platform dependencies in
 addition to the Windows runtime dependencies. Inclusion is not a claim that every
 listed component is linked into the executable.
 
-- Source release: [v1.12.4](https://github.com/MylesMCook/fabric-mcp/tree/201dabb90716eedbc24b15bb0a9a04959f61f250), commit `201dabb90716eedbc24b15bb0a9a04959f61f250`.
-- Executable SHA-256: `de2583ab26d9dab1802796a0412038e1d289b766b90246ba94634df59a3e6b37`.
-- The v1.12.4 Cargo.lock lists the same 231 registry packages at the same versions and checksums as v1.10.0 through v1.12.3; only this crate's own version changed. The crate notices below were verified for v1.10.0 and carry forward unchanged. The Rust 1.95.0 toolchain is unchanged.
+- Source release: [v1.12.5](https://github.com/MylesMCook/fabric-mcp/tree/8e7faf6af7b4da46b02e23658e8efcd80c1837e0), commit `8e7faf6af7b4da46b02e23658e8efcd80c1837e0`.
+- Executable SHA-256: `6856356927e47f53f8a480a56ff116a7d9423e81a1fc2c08f2f4f844730a7883`.
+- The v1.12.5 Cargo.lock lists the same 231 registry packages at the same versions and checksums as v1.10.0 through v1.12.4; only this crate's own version changed. The crate notices below were verified for v1.10.0 and carry forward unchanged. The Rust 1.95.0 toolchain is unchanged.
 - [Preserved Cargo.lock](third-party-licenses/Cargo.lock).
 - [Machine-readable provenance, crate archive checksums, file hashes, and coverage](third-party-licenses/manifest.json).
 - Every one of the 231 registry archives was verified against its release-lockfile SHA-256 before any notice was copied. No crate build scripts or code were executed.

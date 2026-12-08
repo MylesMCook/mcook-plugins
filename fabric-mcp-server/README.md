@@ -8,7 +8,7 @@ The installed Agent Plugin launches one bundled Windows executable over stdio.
 It restores no interpreter, package manager, virtual environment, or dependency
 set at startup. Azure CLI remains the explicit local authentication provider.
 
-Package 1.12.4 bundles the official v1.12.4 executable and includes its
+Package 1.12.5 bundles the official v1.12.5 executable and includes its
 [third-party license notices](THIRD-PARTY-NOTICES.md), covering Rust dependencies
 and the embedded Microsoft Fabric API documentation. Preserve those notices when
 redistributing the executable.
@@ -189,7 +189,7 @@ changes.
   definition and best-practice guides from `microsoft/mcp`, both MIT, embedded
   in the executable. Refresh deliberately with `node scripts/update-fabric-docs.cjs`.
 - Power BI datasets, refresh metadata, data sources, reports, gateways, status,
-  and bounded read-only DAX.
+  and read-only DAX capped at 500 rows by default.
 - Power Automate environments, searchable bounded connector and exact operation metadata, flows, definitions, summaries, runs, sanitized
   action diagnostics, disabled definition-based creation, guarded action patches and full updates,
   state control, resubmission, and Graph-backed connector resource discovery.

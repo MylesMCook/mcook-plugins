@@ -1,5 +1,34 @@
 # Changelog
 
+## 1.12.5 - 2026-12-08
+
+- Breaking: `powerbi_execute_dax` returns at most `max_rows` (default 500) rows and about
+  `max_bytes` (default 256 KB) of row data, and reports `row_count`, `returned_rows`,
+  `truncated` and `upstream_limit_reached`. An error inside a query result now fails the
+  call instead of coming back as a success.
+- Smaller results by default. `fabric_query_pipeline_activity_runs` trims each run to name,
+  type, status, times, a non-empty error and child pipeline IDs; pass `include_raw=true` for
+  inputs and outputs. `fabric_get_copy_job_definition_full` returns the decoded copy job,
+  part paths and `definition_sha256`; pass `include_definition=true` for the raw base64
+  parts. Power BI dataset and report reads drop embed URLs, gateways drop the public key,
+  `power_automate_get_flow` drops installed connection references, and
+  `power_automate_list_environments` returns the fields that pick an environment.
+- A list cut partway through a page no longer returns a continuation token that would skip
+  the rest of that page; `truncated` still says more exists.
+- `power_automate_describe_flow_invocation` and `power_automate_describe_flow_run_support`
+  report HTTP request triggers as `http_request` instead of a generic manual trigger.
+- `power_automate_get_flow_run_action_error` reports a skipped or condition-not-met action as
+  `not_an_error`. `power_automate_get_flow_run_actions_bulk` fetches a repeated run ID once.
+- `check_local_setup` reports the tool domains that are actually exposed, and
+  `describe_capabilities` agrees with it. `describe_capabilities` also lists the write tools
+  enabled in this session and how they apply.
+- `powerbi_check_gateway_status` returns `reachable` with the gateway and data source IDs.
+- Masking leaves code that fetches a secret, such as `getSecret(...)`, and the phrase
+  "Bearer authentication" readable, while still masking literal secret values.
+- `fabric_api_get` refuses admin paths in any letter case, including after a `/v1/` prefix.
+- `fabric_list_api_docs` names each source's license file instead of repeating the full text.
+- Summaries read naturally ("Listed 1 capacity.") and lifecycle reads name what came back.
+
 ## 1.12.4 - 2026-12-07
 
 - Breaking: every tool that changes live state now previews by default. `fabric_run_pipeline`,

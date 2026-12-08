@@ -36,6 +36,8 @@ or copied server when the bundled server is unavailable.
   semantic model involved. When you know an item's name but not its workspace,
   use `fabric_search_catalog`. Use `fabric_list_item_schedules` for when an item
   runs automatically and `fabric_list_job_instances` for past runs.
+  `fabric_query_pipeline_activity_runs` trims each run to status, times, error
+  and child pipeline IDs; pass `include_raw` only to read inputs and outputs.
 - Before writing a Fabric request body or editing a definition, check the exact
   shape offline with `fabric_get_api_doc` (operation, examples, or
   `definition_schema`). Topic names come from `fabric_list_api_docs`.
@@ -52,7 +54,9 @@ or copied server when the bundled server is unavailable.
   call `fabric_api_get`. Do not call the Fabric REST API through `az rest` or
   `Invoke-RestMethod`.
 - Power BI: resolve the dataset, report, or gateway before reading refreshes,
-  data sources, status, or executing DAX.
+  data sources, status, or executing DAX. `powerbi_execute_dax` returns
+  500 rows by default and sets `truncated` when it cut rows; raise `max_rows`
+  only when the answer needs them, and aggregate in DAX first.
 - Power Automate: resolve the environment and flow before inspecting the
   definition, runs, actions, or one sanitized action error.
 - For a new SharePoint, OneDrive, workbook, folder, or Office Script reference:
@@ -120,7 +124,8 @@ Creation is not an upsert and does not execute or schedule.
 Rename or update description through `fabric_update_pipeline_metadata` /
 `fabric_update_copy_job_metadata` with the retrieved metadata hash.
 Omitted fields remain unchanged; an empty description clears it.
-For Copy Job editing, retrieve `fabric_get_copy_job_definition_full`, then
+For Copy Job editing, retrieve `fabric_get_copy_job_definition_full` (decoded
+content and hash; `include_definition` adds the raw base64 parts), then
 preview `fabric_apply_copy_job_patch` with its definition hash and 1-64
 add/remove/replace operations below `/properties/` or `/activities/`.
 Preserve other mappings, IDs, bindings and parts. Definitions and metadata
