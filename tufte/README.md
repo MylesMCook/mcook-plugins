@@ -2,7 +2,9 @@
 
 Build and review charts and dashboards to a cited, Tufte-led design standard.
 
-The `tufte` skill loads a rulebook of about 45 rules. Tufte supplies the philosophy; Cleveland & McGill, Few, Munzner, Brewer, WCAG and the empirical literature fill the gaps on screens, interaction and accessibility. Each rule names the default an LLM tends to produce, a severity, the inputs that can detect it, and a source with its verification status.
+The `tufte` skill loads a rulebook of about 50 rules. By default it builds clean, professional displays: descriptive titles, restrained color, aligned layout, consistent number formats, and no narrative. Ask for a story or presentation to switch on finding titles and annotations.
+
+In the rulebook, Tufte supplies the philosophy; Cleveland & McGill, Few, Munzner, Brewer, WCAG and the empirical literature fill the gaps on screens, interaction and accessibility. Each rule names the default an LLM tends to produce, a severity, the inputs that can detect it, and a source with its verification status.
 
 ## Install
 
@@ -47,6 +49,6 @@ Evals, prompts and results live in the source repository (`tufte-critic`, privat
 
 ## Limits
 
-- Rulebook v0.4. Tufte page references marked `[B]` and five `[K]` items are not yet checked against the books. The v0.4 type-size and no-clipping rules have not been through a blind review.
+- Rulebook v0.5. Clean mode and section K (finish) are untested in evals. Tufte page references marked `[B]` and five `[K]` items are not yet checked against the books. The v0.4 type-size and no-clipping rules have not been through a blind review.
 - `[P]` rules are practitioner judgment and the skill says so.
 - Screenshot-only reviews cannot confirm contrast ratios, scale functions or hover-only content.

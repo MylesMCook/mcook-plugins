@@ -4,7 +4,7 @@ Opinionated rules for reviewing dashboards and analytical displays. Tufte suppli
 
 The rules target what a stock LLM gets wrong when it builds or reviews a dashboard. Each rule names that default ("LLM default") so the critic knows what to look for first.
 
-Version 0.4, 2026-11-09. Draft. v0.3 added G7 (word budgets) after the owner's blind review found rulebook pages too verbose; v0.4 adds minimum type sizes (G6) and C9 (nothing clipped) after v0.3 pages shrank type and clipped panels to fit. Citations carry a verification status; see the legend. Open: Tufte `[B]` page checks, 5 `[K]` items, 2 `[P]` rules.
+Version 0.5, 2026-12-08. Draft. v0.5 makes storytelling opt-in (finding titles, event annotations, takeaway text) and adds section K on finish: typography, alignment, number formatting, gridlines and palette discipline. v0.3 added G7 (word budgets) after the owner's blind review found rulebook pages too verbose; v0.4 adds minimum type sizes (G6) and C9 (nothing clipped) after v0.3 pages shrank type and clipped panels to fit. Citations carry a verification status; see the legend. Open: Tufte `[B]` page checks, 5 `[K]` items, 2 `[P]` rules.
 
 ---
 
@@ -23,6 +23,10 @@ Version 0.4, 2026-11-09. Draft. v0.3 added G7 (word budgets) after the owner's b
 
 **Detect via**: `S` screenshot, `C` web code (HTML/SVG/React/D3/Recharts/Vega-Lite), `P` Power BI PBIR or Deneb spec, `L` live page in a browser. A rule detected only from `S` must be reported with its confidence.
 
+**Presentation mode**
+- **Clean** (default): a polished, professional data display. Titles describe; the data speaks. No finding headlines, takeaway text, insight callouts or event narration.
+- **Narrative** (opt-in): only when the user asks for a story, a presentation, an explainer or "the takeaway". Rules marked *Narrative only* apply in this mode and are never reported in Clean mode.
+
 **Citation status**
 - `[V]` verified online: title, venue and the cited finding were checked against the paper, publisher page, standard, or author's site.
 - `[V*]` verified through secondary sources (reviews, course slides, mirrors, abstracts), not the primary text. Good enough to cite; check the primary before quoting.
@@ -34,16 +38,17 @@ Version 0.4, 2026-11-09. Draft. v0.3 added G7 (word budgets) after the owner's b
 
 ## Review protocol
 
-The critic runs these steps in order. Steps 1 and 2 are mandatory: no rule is applied before the task is named.
+The critic runs these steps in order. Steps 1 to 3 are mandatory: no rule is applied before the task is named.
 
 1. **Name the thinking task.** Who reads this, what decision or question it serves, how often. Tufte's first question for dashboards is what thinking tasks the display should help with (edwardtufte.com, "Executive dashboards") `[V]`. Munzner's task abstraction gives the vocabulary: actions (analyze, search, query: identify, compare, summarize) paired with targets (trends, outliers, distributions, correlations) (*Visualization Analysis & Design*, "Why: Task Abstraction") `[V*]` (author's course slides; chapter number unverified). If the task cannot be inferred, say so and state the assumption. Naming the task is for you; do not print the audience and question on the page (G7).
-2. **Classify the context**: operational, analytical, or strategic (Few, *Information Dashboard Design*, ch. 2, which ranks role first among ways to categorize dashboards because it most affects design) `[V*]`. Several rules change severity by context.
-3. **Integrity pass**: every rule in section A. Blockers first.
-4. **"Compared to what?" pass**: section B.
-5. **Density, encoding, color, words, interaction, documentation**: sections C to I.
-6. **Report** at most 7 findings by default: every Blocker, then Majors ranked by how much they block the task, then Minors. Each finding gives rule ID, evidence (what was seen, where), the fix (with a Power BI path when relevant), and the source.
-7. **Keep list**: up to 2 things the display does well and a redesign must preserve.
-8. **Check the contested list** (section J) before issuing any finding that depends on a contested rule, and soften or drop it when the context matches the exception.
+2. **Set the mode**: Clean unless the user asked for a story, presentation or takeaways (see Presentation mode). In Clean mode, skip every *Narrative only* rule and flag finding titles, takeaway text and insight callouts under G1, G3 and G7.
+3. **Classify the context**: operational, analytical, or strategic (Few, *Information Dashboard Design*, ch. 2, which ranks role first among ways to categorize dashboards because it most affects design) `[V*]`. Several rules change severity by context.
+4. **Integrity pass**: every rule in section A. Blockers first.
+5. **"Compared to what?" pass**: section B.
+6. **Density, encoding, color, words, interaction, documentation, finish**: sections C to I and K.
+7. **Report** at most 7 findings by default: every Blocker, then Majors ranked by how much they block the task, then Minors. Each finding gives rule ID, evidence (what was seen, where), the fix (with a Power BI path when relevant), and the source.
+8. **Keep list**: up to 2 things the display does well and a redesign must preserve.
+9. **Check the contested list** (section J) before issuing any finding that depends on a contested rule, and soften or drop it when the context matches the exception.
 
 ---
 
@@ -146,11 +151,11 @@ The critic runs these steps in order. Steps 1 and 2 are mandatory: no rule is ap
 - **Fix**: dot or strip plots with the mean marked; Tufte's quartile plot (redesigned box plot).
 - **Sources**: Tufte, VDQI ch. 6 (quartile plot) `[V via public notes; B for wording]`. Anscombe's quartet as reproduced in VDQI `[B]`.
 
-### B6. Annotate the events that explain the data
-- **Severity**: Major · **Context**: analytical, strategic · **Detect via**: S C P L
-- **Rule**: Known causes (price changes, outages, releases, campaigns, definition changes) are marked on the time axis where they happened, with a label of 8 words or fewer.
-- **LLM default**: no annotations; explanations, if any, in a separate text box or not at all.
-- **Fix**: event markers with short labels on the chart; a vertical rule plus one line of text.
+### B6. Mark breaks in the series
+- **Severity**: Major for definition changes and restatements · **Context**: all · **Detect via**: S C P L
+- **Rule**: Clean mode marks only what changes how the data must be read: a metric definition change, a restatement, a source switch. Use a thin vertical rule and a label of 4 words or fewer. Narrative only: also mark business events (price changes, outages, campaigns) with labels of 8 words or fewer.
+- **LLM default**: either nothing, or (with this rulebook loaded) callout boxes and arrows narrating every bump.
+- **Fix**: one hairline rule per break, small muted label; no callout boxes, arrows or explanatory sentences.
 - **Sources**: Tufte, *Beautiful Evidence* ch. 5, principle 2 (show causality, mechanism, explanation) `[V]`. Kim, Setlur & Agrawala, CHI 2021: annotations that make the key feature prominent help readers take away the intended message `[V]`.
 
 ---
@@ -329,12 +334,11 @@ The critic runs these steps in order. Steps 1 and 2 are mandatory: no rule is ap
 
 ## G. Words and numbers
 
-### G1. Titles state the finding, and the chart must show it
-- **Severity**: Major · **Context**: analytical, strategic · **Detect via**: S C P L
-- **Rule**: The title says what the reader should take away ("Churn doubled after the March price change"), in 14 words or fewer, and that feature must be the most visually prominent thing in the chart. A finding title over a chart that emphasizes something else will be overridden by the chart.
-- **LLM default**: topic titles ("Churn by Month").
-- **Exception**: operational views whose finding changes daily: title states the question and the scope, or uses a computed narrative.
-- **Guard**: a title that overstates or slants what the data shows is an integrity problem (see J6).
+### G1. Titles describe the data
+- **Severity**: Minor (Major when the reader cannot tell what is measured) · **Context**: all · **Detect via**: S C P L
+- **Rule**: Clean mode: a chart title names the measure, and the subtitle line gives unit, scope and period ("Monthly churn, % of active accounts, Jan 2025 to Nov 2026"). Sentence case, 8 words or fewer for the title. No verbs of interpretation ("surged", "doubled", "driven by").
+- **LLM default (with this rulebook loaded)**: every chart titled with a claim, a takeaway subtitle under it, and a summary sentence above the page.
+- **Narrative only**: when the user asks for a story or presentation, the title may state the finding in 14 words or fewer, and that feature must be the most visually prominent thing in the chart. A title that overstates or slants the data is an integrity problem (see J6).
 - **Sources**: Kim, Setlur & Agrawala, "Towards Understanding How Readers Integrate Charts and Captions", CHI 2021 `[V]`: when the caption names a low-prominence feature, readers take away the chart's prominent feature instead. Kong, Liu & Karahalios, "Frames and Slants in Titles of Visualizations on Controversial Topics", CHI 2018: titles stating the main message were recalled; generic titles were not; slanted titles steered what readers remembered `[V*]`.
 
 ### G2. Label directly; drop the legend
@@ -343,10 +347,10 @@ The critic runs these steps in order. Steps 1 and 2 are mandatory: no rule is ap
 - **LLM default**: legend on every chart, often at the top or right.
 - **Sources**: Tufte, VDQI ch. 9 (friendly graphics label directly, without legends) `[B]`. Tufte, *Beautiful Evidence* ch. 5, principle 4 (integrate words, numbers, images) `[V]`.
 
-### G3. Words and graphics in one place
-- **Severity**: Major · **Context**: analytical, strategic · **Detect via**: S C P L
-- **Rule**: Explanations, definitions, targets and thresholds sit on or next to the chart they explain, not in a separate panel, page or tooltip. Integrate words as short labels and annotations, never as paragraphs beside the chart (G7).
-- **LLM default**: a "Key insights" text card disconnected from the charts it describes.
+### G3. No prose panels
+- **Severity**: Major · **Context**: all · **Detect via**: S C P L
+- **Rule**: Targets, thresholds and the definitions a reader needs sit on the chart as short labels (target line labelled "Target 4.0M"). No "Key insights", "Summary", "What this means" or "Takeaways" cards anywhere, in either mode; Narrative mode carries its story in titles and annotations.
+- **LLM default**: an insight card or bulleted takeaways beside or above the charts.
 - **Sources**: Tufte, *Beautiful Evidence* ch. 4 and ch. 5, principle 4 `[V]`.
 
 ### G4. Precision fits the decision
@@ -374,16 +378,16 @@ The critic runs these steps in order. Steps 1 and 2 are mandatory: no rule is ap
 ### G7. Every word earns its place
 - **Severity**: Major when prose competes with the data (the reader must read paragraphs to get the answer) · Minor otherwise · **Context**: all · **Detect via**: S C P L
 - **Rule**: The page answers in its headline and its graphics, not in paragraphs. Word budgets for a dashboard:
-  - One headline, at most 14 words, stating the finding.
-  - Chart titles at most 10 words; at most one subtitle line per chart, 20 words or fewer.
-  - Annotations at most 8 words each.
+  - One page title naming the subject and period (Clean), or at most 14 words stating the finding (Narrative only).
+  - Chart titles at most 8 words; at most one subtitle line per chart giving unit, scope and period.
+  - Labels on marks at most 4 words (Clean); annotations at most 8 words (Narrative only).
   - Documentation in one footer of at most two lines: source, refresh time, scope, owner, and only the definitions a reader would otherwise get wrong.
   - Total prose (sentences outside tables, axes and labels) under about 120 words for a one-screen dashboard, 200 for a longer report page.
-  - No intro paragraph, "key insights" block, methods section, caveat list, or printed restatement of the audience and question.
-  Say in words only what the graphic cannot: the cause, the action, or a caveat that changes a decision. Never restate a number the chart already labels.
+  - No intro paragraph, "key insights" block, takeaway subtitle, methods section, caveat list, or printed restatement of the audience and question.
+  Clean mode says nothing the reader could conclude from the graphic. Narrative mode may add the cause or the action. Never restate a number the chart already labels.
 - **LLM default (with this rulebook loaded)**: satisfying G1, G5, I1 and A6 by adding sentences: a subtitle that restates who the page is for and what it answers, a paragraph under every chart, a methods-and-limits section. Rulebook v0.2 builds carried about 50% more words than plain builds (median 454 vs 300).
 - **Check**: count prose words against the budgets; flag any paragraph over two sentences and any sentence that repeats a labelled value.
-- **Fix**: cut to headline plus labels; put units and definitions in axis titles; fold source, refresh, scope and owner into one footer line; delete restatements. Budgets never justify smaller type or tighter panels: cut content instead (G6, C9). Power BI: titles and subtitles in the visual header, one text box footer, no narrative text boxes.
+- **Fix**: cut to title plus labels; put units and definitions in axis titles; fold source, refresh, scope and owner into one footer line; delete restatements. Budgets never justify smaller type or tighter panels: cut content instead (G6, C9). Power BI: titles and subtitles in the visual header, one text box footer, no narrative text boxes.
 - **Sources**: Tufte, VDQI ch. 4 (erase redundant data-ink; the same discipline applies to words) `[B]`. Few, "Common Pitfalls in Dashboard Design", pitfall 3 "Displaying excessive detail or precision" `[V title]`. Owner blind review, 2026-11-06: rulebook pages preferred 15 to 5, but 4 of 6 notes called them too verbose (`evals/authoring/review/RESULTS.md`) `[P]`.
 
 ---
@@ -420,6 +424,51 @@ The critic runs these steps in order. Steps 1 and 2 are mandatory: no rule is ap
 
 ---
 
+## K. Finish
+
+What separates a professional display from a default one. Mostly `[P]`: practitioner judgment, presented as such.
+
+### K1. One type system
+- **Severity**: Minor (Major when three or more families or sizes compete) · **Context**: all · **Detect via**: S C P L
+- **Rule**: One sans-serif family (or the brand's), at most 4 sizes on a page (page title, chart title, label, footnote) and 2 weights (regular, semibold). Hierarchy by size and weight, never by color, italics, underline or all caps. Numbers in tabular lining figures everywhere: tables, axes, KPI values.
+- **LLM default**: bold everywhere; 6 or more sizes; a display font for KPI numbers; proportional figures that make columns of numbers jitter.
+- **Fix**: CSS `font-variant-numeric: tabular-nums lining-nums`; a type scale such as 20/14/12/11 px on desktop. Power BI: set fonts once in the theme JSON (`textClasses`).
+- **Sources**: Tufte, VDQI ch. 9 (upper and lower case, plain type) `[B]`. Scale and weight limits `[P]`.
+
+### K2. Align to a grid
+- **Severity**: Minor (Major when misalignment breaks a comparison) · **Context**: all · **Detect via**: S C L
+- **Rule**: Chart plot areas, titles and table columns share left edges; sibling charts have equal heights and aligned baselines and axes; gutters are one consistent value from a small spacing scale (for example 8, 16, 24, 32 px). Titles left-aligned, not centered.
+- **LLM default**: centered titles, ragged plot areas because y-axis label widths differ, uneven gaps between panels.
+- **Fix**: fix the y-axis label width across siblings, set panel heights explicitly per row, use CSS grid with one gap value. Power BI: Format > General > Properties for exact size and position; snap to grid.
+- **Sources**: `[P]`.
+
+### K3. Numbers formatted once, consistently
+- **Severity**: Minor (Major when formats conflict on one page) · **Context**: all · **Detect via**: S C P L
+- **Rule**: One format per measure across the page: same unit abbreviation (K, M, B, with no space: 3.8M), thousands separators in tables, same decimals per column, percent with the same precision, negatives as a minus sign (or parentheses in finance), currency symbol only where the unit is not already in the title. Axis ticks at round numbers. Units stated once, in the subtitle or axis title, not on every tick.
+- **LLM default**: $3,848,305.93 beside 3.8M beside 3848K; "%" repeated on every tick; ticks at 0, 1,234, 2,468.
+- **Fix**: `Intl.NumberFormat` with `notation: "compact"`, `d3.format("~s")`, Vega-Lite `format`; Power BI: format strings on the measure, display units set per visual.
+- **Sources**: Few, pitfall 3 `[V]`; consistency rules `[P]`.
+
+### K4. Quiet structure
+- **Severity**: Minor · **Context**: all · **Detect via**: S C P L
+- **Rule**: Gridlines hairline (1 px or less), light gray, value axis only; no vertical gridlines on time series; axis lines only where they mark zero. No plot borders, card borders or panel fills; separate groups with whitespace and at most one hairline rule. Background white or the brand's neutral.
+- **LLM default**: dark dashed gridlines on both axes, boxed plot areas, gray card backgrounds with shadows.
+- **Sources**: Tufte, VDQI ch. 5 and 6 `[B]`; extends E1, E2, E4.
+
+### K5. A restrained palette
+- **Severity**: Minor (Major when color carries no meaning) · **Context**: all · **Detect via**: S C P L
+- **Rule**: Neutrals (near-black text, mid-gray secondary text and context series, light gray structure) plus one accent hue, with a second hue only for a real second category or a diverging scale. Muted, mid-saturation colors; no pure #FF0000, #00FF00 or #0000FF. Text in near-black (about #222), not pure black, on white.
+- **LLM default**: a saturated categorical palette on every chart; gradients; a different color per bar.
+- **Sources**: Tufte, *Envisioning Information* ch. 5 (muted colors, small effective difference) `[B]`; extends F1, F2.
+
+### K6. Marks drawn with care
+- **Severity**: Minor · **Context**: all · **Detect via**: S C L
+- **Rule**: Bars wider than the gaps between them, square ends, no rounded corners; lines 1.5 to 2 px, no markers on dense series, the last point marked when it matters; consistent mark widths across charts. Data labels in the same type as the axis, placed at bar ends or line ends, never inside dark fills at low contrast.
+- **LLM default**: thin bars with wide gaps, rounded bar tops, markers on every point, 3 px lines, data labels crowding every mark.
+- **Sources**: `[P]`.
+
+---
+
 ## J. Contested and nuanced
 
 The critic must check these before issuing findings that rest on them.
@@ -429,9 +478,9 @@ The critic must check these before issuing findings that rest on them.
 - **J3. Pies.** Skau & Kosara 2016 `[V]`: donuts are not worse than pies, and readers use arc length and area as much as angle. Ruling: D2 is about slice count and task, not the hole.
 - **J4. Line baselines.** Correll et al. 2020 `[V]` show truncation exaggerates perceived effect. Ruling: lines may use a non-zero domain, but if the title or decision depends on effect size, show the magnitude explicitly (percent change, absolute change).
 - **J5. Rainbows.** Borland & Taylor 2007 `[V]` vs Ware, Stone & Szafir, "Rainbow Colormaps Are Not All Bad", IEEE CG&A 43(3), 2023, who argue rainbows have strengths current conventions overlook `[V]`. Also Reda, "Rainbow Colormaps: What are they good and bad for?", IEEE TVCG `[V* exists]`. Ruling: rainbow is still wrong for ordered magnitude on business dashboards; do not flag it in expert scientific displays without asking about the task.
-- **J6. Finding titles can slant.** Kong et al. 2018 `[V*]`: readers rated slanted-title charts as neutral and recalled the slanted message. Ruling: G1 applies only when the title is supported by the chart's most prominent feature and the data; otherwise use a neutral question title. A finding title that the data does not support is an integrity finding, not a style one.
+- **J6. Finding titles can slant (Narrative only).** Kong et al. 2018 `[V*]`: readers rated slanted-title charts as neutral and recalled the slanted message. Ruling: in Narrative mode a finding title is allowed only when it is supported by the chart's most prominent feature and the data; otherwise use a neutral question title. A finding title that the data does not support is an integrity finding, not a style one.
 - **J7. Tufte on dashboards at all.** Tufte's books are about print. Screen density, interaction and accessibility rules here (C4, F5, H1 to H3) come from Few, WCAG and HCI research, not Tufte. The critic must not attribute them to Tufte.
-- **J9. Integrating words vs. glanceability.** Tufte asks for words, numbers and images together (*Beautiful Evidence* ch. 5, principle 4) `[V]`, and readers of dashboards scan rather than read (G7). Ruling: integrate words at the point of need as short labels and annotations; never as paragraphs. When G3 or I1 and G7 pull against each other, G7's budgets win.
+- **J9. Integrating words vs. glanceability.** Tufte asks for words, numbers and images together (*Beautiful Evidence* ch. 5, principle 4) `[V]`, and readers of dashboards scan rather than read (G7). Ruling: integrate words at the point of need as short labels; never as paragraphs. Clean mode is the default because the owner wants polished data, not commentary (owner feedback, 2026-12-08) `[P]`. When G3 or I1 and G7 pull against each other, G7's budgets win.
 - **J8. Dual axes for experts.** Brath, Hagerman & Sorenson (IV 2020 presentation, "Why Two Y-Axes?") argue dual axes are common and useful among financial experts reading when two series move together or apart `[V* exists; not peer-review-checked]`. Ruling: keep A7 as Major for general business audiences. For expert audiences whose task is co-movement, downgrade to Minor if both axes are clearly labelled and colored to match their series, and suggest the indexed alternative.
 
 ---
