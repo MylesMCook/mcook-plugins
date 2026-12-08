@@ -8,7 +8,7 @@ The installed Agent Plugin launches one bundled Windows executable over stdio.
 It restores no interpreter, package manager, virtual environment, or dependency
 set at startup. Azure CLI remains the explicit local authentication provider.
 
-Package 1.12.5 bundles the official v1.12.5 executable and includes its
+Package 1.12.6 bundles the official v1.12.6 executable and includes its
 [third-party license notices](THIRD-PARTY-NOTICES.md), covering Rust dependencies
 and the embedded Microsoft Fabric API documentation. Preserve those notices when
 redistributing the executable.

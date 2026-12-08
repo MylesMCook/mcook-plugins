@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.12.6 - 2026-12-08
+
+- Bearer tokens of 20 or more characters are masked even when they contain no digits.
+  Shorter values are still masked when they contain a digit, so prose such as
+  "Bearer authentication" stays readable.
+
 ## 1.12.5 - 2026-12-08
 
 - Breaking: `powerbi_execute_dax` returns at most `max_rows` (default 500) rows and about
