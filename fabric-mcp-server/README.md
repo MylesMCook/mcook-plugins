@@ -8,7 +8,7 @@ The installed Agent Plugin launches one bundled Windows executable over stdio.
 It restores no interpreter, package manager, virtual environment, or dependency
 set at startup. Azure CLI remains the explicit local authentication provider.
 
-Package 1.12.6 bundles the official v1.12.6 executable and includes its
+Package 1.12.7 bundles the official v1.12.7 executable and includes its
 [third-party license notices](THIRD-PARTY-NOTICES.md), covering Rust dependencies
 and the embedded Microsoft Fabric API documentation. Preserve those notices when
 redistributing the executable.
@@ -169,6 +169,11 @@ processes.
   including Claude Code, still open stdio servers with `initialize`.
 - Discovery: `server/discover` with `resultType: complete`.
 - Cache metadata: `ttlMs: 300000`, private scope, and server identity.
+- Results: every tool returns `{ok, summary, data, error, paging, diagnostics}`.
+  `error` carries `category` (`auth`, `permission`, `not_found`, `throttled`,
+  `transient`, `unsupported`, `validation`, `unknown`), `message`, `next_steps`,
+  `retryable`, `service`, and `status`. `paging` carries `returned`, `total`,
+  `truncated`, `pages_fetched`, `continuation_token`, and `continuation_uri`.
 - Resources: standard `uri`, `mimeType`, and `text` contents.
 - HTTP: stateless Streamable HTTP, required modern metadata and routing
   headers, loopback-only binding, bearer authentication, Host/Origin checks,

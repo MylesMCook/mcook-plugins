@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.12.7 - 2026-12-08
+
+- The tool list is about half the size: 234 KB to 111 KB in read-only mode and 319 KB to
+  161 KB with write tools. Every tool shared a 1.8 KB result schema; it is now 320 bytes and
+  keeps the same top-level fields (`ok`, `summary`, `data`, `error`, `paging`, `diagnostics`),
+  with `error`, `paging` and `diagnostics` described as plain objects. Every result that
+  matched the old schema still matches. The README lists the error and paging fields.
+
 ## 1.12.6 - 2026-12-08
 
 - Bearer tokens of 20 or more characters are masked even when they contain no digits.
